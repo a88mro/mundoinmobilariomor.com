@@ -1,0 +1,1198 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mundoinmobiliariomor | Bienes Raíces Morelos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            gold: {
+              DEFAULT: '#C9A84C',
+              light: '#E2C97E',
+              dark: '#A07C2D',
+            },
+            oxford: {
+              DEFAULT: '#2C3E50',
+              light: '#3D5166',
+              dark: '#1A2530',
+            },
+            cream: '#FAF8F3',
+            stone: '#9A8E7F',
+          },
+          fontFamily: {
+            serif: ['Playfair Display', 'Georgia', 'serif'],
+            sans: ['Montserrat', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+  <style>
+    /* ===== VARIABLES Y ESTILOS BASE ===== */
+    :root {
+      --gold: #C9A84C;
+      --gold-light: #E2C97E;
+      --oxford: #2C3E50;
+      --cream: #FAF8F3;
+      --stone: #9A8E7F;
+    }
+
+    * { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: var(--cream);
+      color: var(--oxford);
+    }
+
+    /* ===== NAVBAR ===== */
+    .navbar-scrolled {
+      background: rgba(255,255,255,0.97) !important;
+      box-shadow: 0 2px 20px rgba(44,62,80,0.12);
+    }
+
+    /* ===== HERO ===== */
+    .hero-section {
+      /* ============================================================
+         👉 IMAGEN DE FONDO DEL HERO
+         Reemplaza la URL de abajo con la foto principal de la agencia
+         o una propiedad destacada en alta resolución.
+         Tamaño recomendado: 1920x1080px mínimo.
+         ============================================================ */
+      background-image:
+        linear-gradient(135deg, rgba(28,38,48,0.82) 0%, rgba(44,62,80,0.60) 50%, rgba(201,168,76,0.25) 100%),
+        url('https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=1920&q=80');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      min-height: 100vh;
+    }
+
+    /* ===== LÍNEA DORADA DECORATIVA ===== */
+    .gold-line::after {
+      content: '';
+      display: block;
+      width: 60px;
+      height: 2px;
+      background: var(--gold);
+      margin: 16px auto 0;
+    }
+    .gold-line-left::after {
+      content: '';
+      display: block;
+      width: 60px;
+      height: 2px;
+      background: var(--gold);
+      margin: 16px 0 0;
+    }
+
+    /* ===== PROPERTY CARDS ===== */
+    .property-card {
+      transition: transform 0.35s cubic-bezier(0.25,0.8,0.25,1),
+                  box-shadow 0.35s cubic-bezier(0.25,0.8,0.25,1);
+      background: #fff;
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    .property-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 24px 48px rgba(44,62,80,0.18);
+    }
+
+    .property-card .card-img {
+      /* ============================================================
+         👉 IMAGEN DE LA PROPIEDAD
+         Cada tarjeta tiene su propia imagen. Reemplaza el background-image
+         de cada .card-img con la foto real de la propiedad.
+         Tamaño recomendado: 600x400px.
+         ============================================================ */
+      height: 240px;
+      background-size: cover;
+      background-position: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .property-card .card-img::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(28,38,48,0.55) 0%, transparent 60%);
+    }
+    .card-img-overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 2;
+      padding: 16px;
+    }
+
+    /* ===== BUTTONS ===== */
+    .btn-gold {
+      background: var(--gold);
+      color: #fff;
+      letter-spacing: 0.08em;
+      font-weight: 600;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      padding: 14px 36px;
+      transition: background 0.3s, transform 0.2s, box-shadow 0.3s;
+      display: inline-block;
+    }
+    .btn-gold:hover {
+      background: var(--gold-dark, #A07C2D);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(201,168,76,0.4);
+    }
+    .btn-outline-gold {
+      border: 1.5px solid var(--gold);
+      color: var(--gold);
+      letter-spacing: 0.08em;
+      font-weight: 600;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      padding: 13px 34px;
+      transition: all 0.3s;
+      display: inline-block;
+    }
+    .btn-outline-gold:hover {
+      background: var(--gold);
+      color: #fff;
+      transform: translateY(-2px);
+    }
+
+    /* ===== STATS ===== */
+    .stat-card {
+      border-left: 2px solid var(--gold);
+    }
+
+    /* ===== TESTIMONIALS ===== */
+    .testimonial-card {
+      border-top: 2px solid var(--gold);
+      transition: transform 0.3s;
+    }
+    .testimonial-card:hover {
+      transform: translateY(-4px);
+    }
+
+    /* ===== FORM ===== */
+    .form-input {
+      border: 1px solid #ddd;
+      border-bottom: 2px solid var(--gold);
+      border-radius: 0;
+      padding: 12px 16px;
+      width: 100%;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.875rem;
+      background: #fff;
+      outline: none;
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+    .form-input:focus {
+      border-color: var(--gold);
+      box-shadow: 0 4px 12px rgba(201,168,76,0.15);
+    }
+    .form-input::placeholder { color: #aaa; }
+
+    /* ===== SERVICES ===== */
+    .service-card {
+      transition: transform 0.3s, box-shadow 0.3s;
+      border-bottom: 2px solid transparent;
+    }
+    .service-card:hover {
+      transform: translateY(-6px);
+      border-bottom-color: var(--gold);
+      box-shadow: 0 16px 40px rgba(44,62,80,0.12);
+    }
+
+    /* ===== STARS ===== */
+    .star-fill { color: #F59E0B; }
+
+    /* ===== WHATSAPP FLOAT ===== */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      z-index: 999;
+      width: 60px;
+      height: 60px;
+      background: #25D366;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 24px rgba(37,211,102,0.45);
+      transition: transform 0.3s, box-shadow 0.3s;
+      animation: pulse-wa 2.5s infinite;
+    }
+    .whatsapp-float:hover {
+      transform: scale(1.1);
+      box-shadow: 0 10px 32px rgba(37,211,102,0.6);
+      animation: none;
+    }
+    @keyframes pulse-wa {
+      0%, 100% { box-shadow: 0 6px 24px rgba(37,211,102,0.45); }
+      50%       { box-shadow: 0 6px 32px rgba(37,211,102,0.7), 0 0 0 10px rgba(37,211,102,0.12); }
+    }
+
+    /* ===== SECTION TRANSITIONS ===== */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .fade-in.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* ===== LOGO MARK ===== */
+    .logo-mark {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .logo-accent { color: var(--gold); }
+
+    /* ===== NAV LINK ===== */
+    .nav-link {
+      position: relative;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: inherit;
+      transition: color 0.3s;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; left: 0;
+      width: 0; height: 1px;
+      background: var(--gold);
+      transition: width 0.3s;
+    }
+    .nav-link:hover::after { width: 100%; }
+    .nav-link:hover { color: var(--gold); }
+
+    /* ===== SECTION LABEL ===== */
+    .section-label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    /* ===== BADGE ===== */
+    .badge-new {
+      background: var(--gold);
+      color: #fff;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+    }
+
+    /* ===== MAP / CONTACT SECTION ===== */
+    .contact-section {
+      background: linear-gradient(135deg, #1A2530 0%, #2C3E50 100%);
+    }
+
+    /* ===== DIVIDER ===== */
+    .gold-divider {
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--gold), transparent);
+    }
+
+    /* ===== FOOTER ===== */
+    footer { background: #111820; }
+
+    /* Responsive nav toggle */
+    #mobile-menu { display: none; }
+    #mobile-menu.open { display: block; }
+  </style>
+</head>
+<body class="antialiased">
+
+  <!-- ============================================================
+       BARRA DE NAVEGACIÓN (STICKY)
+       ============================================================ -->
+  <nav id="navbar"
+       class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 py-4 px-6 md:px-12"
+       style="background: transparent;">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+
+      <!-- Logo -->
+      <a href="#inicio" class="logo-mark text-white text-xl md:text-2xl flex items-center gap-2">
+        <!-- ============================================================
+             👉 LOGO
+             Reemplaza el ícono SVG y el texto por el logo oficial de la agencia.
+             Si tienes un archivo .svg o .png, usa: <img src="logo.png" alt="Logo" class="h-10" />
+             ============================================================ -->
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+          <rect x="1" y="1" width="26" height="26" stroke="#C9A84C" stroke-width="1.5"/>
+          <path d="M14 5L5 13H9V23H19V13H23L14 5Z" fill="#C9A84C" opacity="0.9"/>
+        </svg>
+        <span>Mundo<span class="logo-accent">Inmobiliario</span><span style="font-weight:300;">mor</span></span>
+      </a>
+
+      <!-- Desktop Nav -->
+      <div class="hidden md:flex items-center gap-8 text-white">
+        <a href="#propiedades" class="nav-link">Propiedades</a>
+        <a href="#servicios" class="nav-link">Servicios</a>
+        <a href="#nosotros" class="nav-link">Nosotros</a>
+        <a href="#testimonios" class="nav-link">Testimonios</a>
+        <a href="#contacto" class="btn-gold">Contáctanos</a>
+      </div>
+
+      <!-- Mobile Hamburger -->
+      <button id="hamburger" class="md:hidden text-white focus:outline-none" onclick="toggleMenu()">
+        <svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="3" y1="7" x2="23" y2="7"/>
+          <line x1="3" y1="13" x2="23" y2="13"/>
+          <line x1="3" y1="19" x2="23" y2="19"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu"
+         class="md:hidden mt-4 bg-oxford text-white rounded-sm shadow-2xl px-6 py-6 flex flex-col gap-4">
+      <a href="#propiedades" class="nav-link py-2 border-b border-white/10" onclick="toggleMenu()">Propiedades</a>
+      <a href="#servicios" class="nav-link py-2 border-b border-white/10" onclick="toggleMenu()">Servicios</a>
+      <a href="#nosotros" class="nav-link py-2 border-b border-white/10" onclick="toggleMenu()">Nosotros</a>
+      <a href="#testimonios" class="nav-link py-2 border-b border-white/10" onclick="toggleMenu()">Testimonios</a>
+      <a href="#contacto" class="btn-gold text-center mt-2" onclick="toggleMenu()">Contáctanos</a>
+    </div>
+  </nav>
+
+
+  <!-- ============================================================
+       HERO SECTION
+       ============================================================ -->
+  <section id="inicio" class="hero-section flex items-center justify-center text-center px-6" style="padding-top:0;">
+    <div class="max-w-4xl mx-auto" style="padding-top: 20vh; padding-bottom: 15vh;">
+      <p class="section-label mb-6 fade-in">Bienes Raíces · Cuautla, Morelos</p>
+      <h1 class="font-serif text-white text-4xl md:text-6xl lg:text-7xl font-bold leading-tight mb-6 fade-in"
+          style="transition-delay:0.15s; text-shadow: 0 2px 30px rgba(0,0,0,0.4);">
+        Tu próximo hogar<br/>
+        <em class="not-italic" style="color: var(--gold-light, #E2C97E);">en el paraíso</em><br/>
+        de Morelos
+      </h1>
+      <p class="text-white/80 text-lg md:text-xl font-light max-w-2xl mx-auto mb-10 fade-in"
+         style="transition-delay:0.3s; line-height:1.8;">
+        Más de 10 años conectando familias con su hogar ideal. Somos la agencia
+        con <strong class="text-white font-semibold">4.8 ★ en Google</strong>, reconocida por
+        nuestra asesoría personalizada, honesta y transparente.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center fade-in" style="transition-delay:0.45s;">
+        <a href="#propiedades" class="btn-gold">Ver Propiedades</a>
+        <a href="#contacto" class="btn-outline-gold text-white">Agendar Asesoría</a>
+      </div>
+
+      <!-- Mini stats bar -->
+      <div class="mt-16 grid grid-cols-3 gap-4 max-w-xl mx-auto fade-in" style="transition-delay:0.6s;">
+        <div class="text-center">
+          <p class="font-serif text-3xl md:text-4xl text-white font-bold">4.8<span style="color:var(--gold);">★</span></p>
+          <p class="text-white/60 text-xs mt-1 font-light uppercase tracking-widest">Google Reviews</p>
+        </div>
+        <div class="text-center border-x border-white/20">
+          <p class="font-serif text-3xl md:text-4xl text-white font-bold">+150</p>
+          <p class="text-white/60 text-xs mt-1 font-light uppercase tracking-widest">Propiedades</p>
+        </div>
+        <div class="text-center">
+          <p class="font-serif text-3xl md:text-4xl text-white font-bold">10<span class="text-lg">a</span></p>
+          <p class="text-white/60 text-xs mt-1 font-light uppercase tracking-widest">Experiencia</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-white/40"
+         style="position:absolute;">
+      <p class="text-xs tracking-widest uppercase">Explorar</p>
+      <div class="w-px h-12 bg-white/30" style="animation: fadeDown 1.5s ease-in-out infinite;">
+        <div style="width:1px; height:50%; background:var(--gold); animation: slideDown 1.5s ease-in-out infinite;"></div>
+      </div>
+    </div>
+  </section>
+  <style>
+    @keyframes slideDown {
+      0%   { transform: translateY(0); opacity:1; }
+      100% { transform: translateY(100%); opacity:0; }
+    }
+  </style>
+
+
+  <!-- ============================================================
+       SECCIÓN: PROPIEDADES DESTACADAS
+       ============================================================ -->
+  <section id="propiedades" class="py-24 px-6 bg-cream">
+    <div class="max-w-7xl mx-auto">
+
+      <div class="text-center mb-16 fade-in">
+        <p class="section-label mb-3">Portafolio</p>
+        <h2 class="font-serif text-oxford text-3xl md:text-5xl font-bold gold-line">
+          Propiedades Destacadas
+        </h2>
+        <p class="text-stone mt-6 max-w-xl mx-auto text-sm md:text-base leading-relaxed">
+          Cada propiedad ha sido seleccionada por su ubicación privilegiada, calidad
+          de construcción y potencial de inversión en Morelos.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+        <!-- ===== CARD 1 ===== -->
+        <div class="property-card fade-in">
+          <div class="card-img"
+               style="background-image:
+                 linear-gradient(to top, rgba(28,38,48,0.7) 0%, transparent 50%),
+                 /* ============================================================
+                    👉 IMAGEN PROPIEDAD 1
+                    Reemplaza esta URL con la foto de la primera propiedad.
+                    ============================================================ */
+                 url('https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=600&q=80');">
+            <div class="card-img-overlay">
+              <span class="badge-new">En Venta</span>
+            </div>
+          </div>
+          <div class="p-6">
+            <div class="flex items-start justify-between mb-3">
+              <div>
+                <h3 class="font-serif text-oxford text-xl font-semibold">Casa en Tierra Larga</h3>
+                <p class="text-stone text-sm mt-1 flex items-center gap-1">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                  2 cuadras de Walmart Cuautla
+                </p>
+              </div>
+              <p class="font-serif text-oxford text-xl font-bold">Contáctanos</p>
+            </div>
+            <div class="gold-divider my-4"></div>
+            <div class="flex gap-5 text-stone text-xs font-medium">
+              <span class="flex items-center gap-1">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/></svg>
+                350 m² terreno
+              </span>
+              <span class="flex items-center gap-1">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>
+                110 m² construc.
+              </span>
+              <span class="flex items-center gap-1">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                Alta plusvalía
+              </span>
+            </div>
+            <a href="#contacto" class="btn-gold w-full text-center mt-5 block" style="font-size:0.72rem;">Solicitar Información</a>
+          </div>
+        </div>
+
+        <!-- ===== CARD 2 ===== -->
+        <div class="property-card fade-in" style="transition-delay:0.15s;">
+          <div class="card-img"
+               style="background-image:
+                 linear-gradient(to top, rgba(28,38,48,0.7) 0%, transparent 50%),
+                 /* ============================================================
+                    👉 IMAGEN PROPIEDAD 2
+                    Reemplaza esta URL con la foto de la segunda propiedad.
+                    ============================================================ */
+                 url('https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=600&q=80');">
+            <div class="card-img-overlay">
+              <span class="badge-new">Disponible</span>
+            </div>
+          </div>
+          <div class="p-6">
+            <div class="flex items-start justify-between mb-3">
+              <div>
+                <h3 class="font-serif text-oxford text-xl font-semibold">Residencia Minimalista</h3>
+                <p class="text-stone text-sm mt-1 flex items-center gap-1">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                  Cuautla, Morelos
+                </p>
+              </div>
+              <p class="font-serif text-oxford text-xl font-bold">Consultar</p>
+            </div>
+            <div class="gold-divider my-4"></div>
+            <div class="flex gap-5 text-stone text-xs font-medium">
+              <span class="flex items-center gap-1">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/></svg>
+                280 m² terreno
+              </span>
+              <span class="flex items-center gap-1">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>
+                3 recámaras
+              </span>
+              <span class="flex items-center gap-1">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                2 baños
+              </span>
+            </div>
+            <a href="#contacto" class="btn-gold w-full text-center mt-5 block" style="font-size:0.72rem;">Solicitar Información</a>
+          </div>
+        </div>
+
+        <!-- ===== CARD 3 ===== -->
+        <div class="property-card fade-in" style="transition-delay:0.3s;">
+          <div class="card-img"
+               style="background-image:
+                 linear-gradient(to top, rgba(28,38,48,0.7) 0%, transparent 50%),
+                 /* ============================================================
+                    👉 IMAGEN PROPIEDAD 3
+                    Reemplaza esta URL con la foto de la tercera propiedad.
+                    ============================================================ */
+                 url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=600&q=80');">
+            <div class="card-img-overlay">
+              <span class="badge-new" style="background:#3D5166;">En Renta</span>
+            </div>
+          </div>
+          <div class="p-6">
+            <div class="flex items-start justify-between mb-3">
+              <div>
+                <h3 class="font-serif text-oxford text-xl font-semibold">Casa con Jardín</h3>
+                <p class="text-stone text-sm mt-1 flex items-center gap-1">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                  Col. Amp. Narciso Mendoza
+                </p>
+              </div>
+              <p class="font-serif text-oxford text-xl font-bold">Consultar</p>
+            </div>
+            <div class="gold-divider my-4"></div>
+            <div class="flex gap-5 text-stone text-xs font-medium">
+              <span class="flex items-center gap-1">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/></svg>
+                200 m² terreno
+              </span>
+              <span class="flex items-center gap-1">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>
+                2 recámaras
+              </span>
+              <span class="flex items-center gap-1">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                Jardín amplio
+              </span>
+            </div>
+            <a href="#contacto" class="btn-gold w-full text-center mt-5 block" style="font-size:0.72rem;">Solicitar Información</a>
+          </div>
+        </div>
+
+      </div><!-- /grid -->
+
+      <div class="text-center mt-12 fade-in">
+        <a href="#contacto" class="btn-outline-gold" style="color:var(--oxford);">Ver más propiedades</a>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       SECCIÓN: CONFIANZA / REPUTACIÓN
+       ============================================================ -->
+  <section id="nosotros" class="py-24 px-6" style="background: #fff;">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+
+        <!-- Left: Google Rating + foto agente -->
+        <div class="fade-in">
+          <!-- Google Card -->
+          <div class="bg-cream p-8 shadow-lg border-t-4" style="border-color:var(--gold);">
+            <div class="flex items-center gap-4 mb-6">
+              <!-- Google icon -->
+              <div class="w-12 h-12 rounded-full bg-white shadow flex items-center justify-center">
+                <svg width="22" height="22" viewBox="0 0 48 48">
+                  <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+                  <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+                  <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+                  <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+                </svg>
+              </div>
+              <div>
+                <p class="font-sans text-oxford font-semibold text-sm">Mundoinmobiliariomor</p>
+                <p class="text-stone text-xs">Bienes Raíces Morelos</p>
+              </div>
+            </div>
+            <div class="flex items-baseline gap-3 mb-3">
+              <span class="font-serif text-oxford text-6xl font-bold">4.8</span>
+              <div>
+                <div class="flex gap-0.5">
+                  <span class="star-fill text-2xl">★</span>
+                  <span class="star-fill text-2xl">★</span>
+                  <span class="star-fill text-2xl">★</span>
+                  <span class="star-fill text-2xl">★</span>
+                  <span class="star-fill text-2xl" style="opacity:0.85;">★</span>
+                </div>
+                <p class="text-stone text-xs mt-1">19 reseñas verificadas en Google</p>
+              </div>
+            </div>
+            <div class="gold-divider mt-4"></div>
+            <p class="text-stone text-sm mt-4 italic">
+              "La confianza de nuestros clientes es nuestro mayor activo. Cada opinión refleja nuestro compromiso con la excelencia."
+            </p>
+          </div>
+
+          <!-- Stats -->
+          <div class="grid grid-cols-3 gap-4 mt-6">
+            <div class="stat-card pl-4 py-4">
+              <p class="font-serif text-oxford text-2xl font-bold">+150</p>
+              <p class="text-stone text-xs mt-1 leading-tight">Propiedades vendidas</p>
+            </div>
+            <div class="stat-card pl-4 py-4">
+              <p class="font-serif text-oxford text-2xl font-bold">10a</p>
+              <p class="text-stone text-xs mt-1 leading-tight">De experiencia</p>
+            </div>
+            <div class="stat-card pl-4 py-4">
+              <p class="font-serif text-oxford text-2xl font-bold">100%</p>
+              <p class="text-stone text-xs mt-1 leading-tight">Clientes satisfechos</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: About text -->
+        <div class="fade-in" style="transition-delay:0.2s;">
+          <p class="section-label mb-4">Quiénes somos</p>
+          <h2 class="font-serif text-oxford text-3xl md:text-4xl font-bold leading-tight mb-6">
+            La agencia inmobiliaria más <em style="color:var(--gold); font-style:normal;">confiable</em> de Cuautla
+          </h2>
+          <div class="gold-divider mb-6" style="max-width:60px; height:1px;"></div>
+          <p class="text-stone leading-relaxed mb-5 text-sm md:text-base">
+            En <strong class="text-oxford">Mundoinmobiliariomor</strong> entendemos que comprar o rentar un inmueble es una de las decisiones más importantes de tu vida. Por eso te ofrecemos acompañamiento personalizado, asesoría honesta y acceso a las mejores propiedades en Morelos.
+          </p>
+          <p class="text-stone leading-relaxed mb-8 text-sm md:text-base">
+            Nos especializamos en propiedades modernas con acabados en piedra y diseños minimalistas, ubicadas estratégicamente en Cuautla y sus alrededores, zonas con alta plusvalía y crecimiento sostenido.
+          </p>
+          <ul class="space-y-3 mb-8">
+            <li class="flex items-center gap-3 text-sm text-oxford">
+              <span class="w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0" style="background:var(--gold);">
+                <svg width="10" height="10" viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg>
+              </span>
+              Atención personalizada y transparente
+            </li>
+            <li class="flex items-center gap-3 text-sm text-oxford">
+              <span class="w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0" style="background:var(--gold);">
+                <svg width="10" height="10" viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg>
+              </span>
+              Conocimiento profundo del mercado de Morelos
+            </li>
+            <li class="flex items-center gap-3 text-sm text-oxford">
+              <span class="w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0" style="background:var(--gold);">
+                <svg width="10" height="10" viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg>
+              </span>
+              Asesoría legal y financiera incluida
+            </li>
+            <li class="flex items-center gap-3 text-sm text-oxford">
+              <span class="w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0" style="background:var(--gold);">
+                <svg width="10" height="10" viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg>
+              </span>
+              Puntualidad y respeto a tus tiempos
+            </li>
+          </ul>
+          <a href="#contacto" class="btn-gold">Hablar con un asesor</a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       SECCIÓN: SERVICIOS
+       ============================================================ -->
+  <section id="servicios" class="py-24 px-6 bg-cream">
+    <div class="max-w-7xl mx-auto">
+
+      <div class="text-center mb-16 fade-in">
+        <p class="section-label mb-3">Lo que hacemos</p>
+        <h2 class="font-serif text-oxford text-3xl md:text-5xl font-bold gold-line">Nuestros Servicios</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+
+        <!-- Servicio 1 -->
+        <div class="service-card bg-white p-8 fade-in text-center">
+          <div class="w-14 h-14 mx-auto mb-5 flex items-center justify-center" style="background:rgba(201,168,76,0.1);">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="1.5">
+              <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>
+              <polyline points="9,22 9,12 15,12 15,22"/>
+            </svg>
+          </div>
+          <h3 class="font-serif text-oxford text-xl font-semibold mb-3">Venta de Inmuebles</h3>
+          <p class="text-stone text-sm leading-relaxed">
+            Te ayudamos a encontrar la propiedad perfecta o a vender tu inmueble al mejor precio del mercado.
+          </p>
+        </div>
+
+        <!-- Servicio 2 -->
+        <div class="service-card bg-white p-8 fade-in text-center" style="transition-delay:0.1s;">
+          <div class="w-14 h-14 mx-auto mb-5 flex items-center justify-center" style="background:rgba(201,168,76,0.1);">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="1.5">
+              <rect x="1" y="3" width="15" height="13" rx="1"/>
+              <path d="M16 8h4l3 3v5h-7V8z"/>
+              <circle cx="5.5" cy="18.5" r="2.5"/>
+              <circle cx="18.5" cy="18.5" r="2.5"/>
+            </svg>
+          </div>
+          <h3 class="font-serif text-oxford text-xl font-semibold mb-3">Renta de Propiedades</h3>
+          <p class="text-stone text-sm leading-relaxed">
+            Gestión integral de rentas: desde la búsqueda del inquilino ideal hasta la firma del contrato.
+          </p>
+        </div>
+
+        <!-- Servicio 3 -->
+        <div class="service-card bg-white p-8 fade-in text-center" style="transition-delay:0.2s;">
+          <div class="w-14 h-14 mx-auto mb-5 flex items-center justify-center" style="background:rgba(201,168,76,0.1);">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="1.5">
+              <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+              <polyline points="14,2 14,8 20,8"/>
+              <line x1="16" y1="13" x2="8" y2="13"/>
+              <line x1="16" y1="17" x2="8" y2="17"/>
+              <polyline points="10,9 9,9 8,9"/>
+            </svg>
+          </div>
+          <h3 class="font-serif text-oxford text-xl font-semibold mb-3">Asesoría Legal</h3>
+          <p class="text-stone text-sm leading-relaxed">
+            Acompañamiento en escrituración, contratos, trámites notariales y revisión de documentos.
+          </p>
+        </div>
+
+        <!-- Servicio 4 -->
+        <div class="service-card bg-white p-8 fade-in text-center" style="transition-delay:0.3s;">
+          <div class="w-14 h-14 mx-auto mb-5 flex items-center justify-center" style="background:rgba(201,168,76,0.1);">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="1.5">
+              <line x1="12" y1="1" x2="12" y2="23"/>
+              <path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/>
+            </svg>
+          </div>
+          <h3 class="font-serif text-oxford text-xl font-semibold mb-3">Asesoría Crediticia</h3>
+          <p class="text-stone text-sm leading-relaxed">
+            Te orientamos con INFONAVIT, FOVISSSTE y créditos bancarios para que comprar sea posible.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       SECCIÓN: TESTIMONIOS
+       ============================================================ -->
+  <section id="testimonios" class="py-24 px-6" style="background: var(--oxford);">
+    <div class="max-w-7xl mx-auto">
+
+      <div class="text-center mb-16 fade-in">
+        <p class="section-label mb-3" style="color:var(--gold-light,#E2C97E);">Lo que dicen</p>
+        <h2 class="font-serif text-white text-3xl md:text-5xl font-bold" style="position:relative;">
+          Clientes Satisfechos
+          <span style="display:block;width:60px;height:2px;background:var(--gold);margin:16px auto 0;"></span>
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+        <!-- Testimonio 1 -->
+        <div class="testimonial-card bg-white/5 backdrop-blur-sm p-8 fade-in">
+          <div class="flex gap-0.5 mb-4">
+            <span class="star-fill">★</span><span class="star-fill">★</span>
+            <span class="star-fill">★</span><span class="star-fill">★</span><span class="star-fill">★</span>
+          </div>
+          <p class="text-white/80 text-sm leading-relaxed italic mb-6">
+            "Excelente servicio, puntualidad y es confiable. Me ayudaron a encontrar exactamente lo que buscaba en Cuautla. ¡Los recomiendo ampliamente!"
+          </p>
+          <div class="flex items-center gap-3">
+            <!-- ============================================================
+                 👉 FOTO DEL CLIENTE (OPCIONAL)
+                 Puedes agregar una foto real del cliente aquí.
+                 ============================================================ -->
+            <div class="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center font-serif text-white font-bold">M</div>
+            <div>
+              <p class="text-white font-semibold text-sm">María G.</p>
+              <p class="text-white/50 text-xs">Cliente verificada · Google</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Testimonio 2 -->
+        <div class="testimonial-card bg-white/5 backdrop-blur-sm p-8 fade-in" style="transition-delay:0.15s;">
+          <div class="flex gap-0.5 mb-4">
+            <span class="star-fill">★</span><span class="star-fill">★</span>
+            <span class="star-fill">★</span><span class="star-fill">★</span><span class="star-fill">★</span>
+          </div>
+          <p class="text-white/80 text-sm leading-relaxed italic mb-6">
+            "Atención personalizada y excelentes propiedades. El equipo conoce muy bien el mercado de Morelos. Lo recomiendo sin dudarlo."
+          </p>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center font-serif text-white font-bold">C</div>
+            <div>
+              <p class="text-white font-semibold text-sm">Carlos R.</p>
+              <p class="text-white/50 text-xs">Cliente verificado · Google</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Testimonio 3 -->
+        <div class="testimonial-card bg-white/5 backdrop-blur-sm p-8 fade-in" style="transition-delay:0.3s;">
+          <div class="flex gap-0.5 mb-4">
+            <span class="star-fill">★</span><span class="star-fill">★</span>
+            <span class="star-fill">★</span><span class="star-fill">★</span><span class="star-fill">★</span>
+          </div>
+          <p class="text-white/80 text-sm leading-relaxed italic mb-6">
+            "Buena asesoría y servicio excelente. Me explicaron todo el proceso de compra paso a paso. Muy profesionales y honestos."
+          </p>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center font-serif text-white font-bold">A</div>
+            <div>
+              <p class="text-white font-semibold text-sm">Ana P.</p>
+              <p class="text-white/50 text-xs">Clienta verificada · Google</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Google CTA -->
+      <div class="text-center mt-12 fade-in">
+        <p class="text-white/50 text-sm mb-4">Todas las reseñas son verificadas en Google Maps</p>
+        <a href="https://maps.google.com" target="_blank" rel="noopener"
+           class="inline-flex items-center gap-2 text-white/80 hover:text-white transition-colors text-sm font-medium">
+          <svg width="16" height="16" viewBox="0 0 48 48">
+            <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+            <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+            <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+            <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+          </svg>
+          Ver todas las reseñas en Google →
+        </a>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       SECCIÓN: FORMULARIO DE CONTACTO
+       ============================================================ -->
+  <section id="contacto" class="py-24 px-6 contact-section">
+    <div class="max-w-6xl mx-auto">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
+
+        <!-- Left: Info -->
+        <div class="fade-in">
+          <p class="section-label mb-4" style="color:var(--gold-light,#E2C97E);">Contacto</p>
+          <h2 class="font-serif text-white text-3xl md:text-5xl font-bold leading-tight mb-6">
+            Hablemos de<br/>
+            <em style="color:var(--gold); font-style:normal;">tu próximo hogar</em>
+          </h2>
+          <p class="text-white/60 text-sm md:text-base leading-relaxed mb-10">
+            Déjanos tus datos y uno de nuestros asesores se comunicará contigo en menos de 2 horas.
+            Sin compromisos, sin costos ocultos.
+          </p>
+
+          <!-- Contact details -->
+          <div class="space-y-6">
+            <a href="tel:+527352277922"
+               class="flex items-center gap-4 text-white/80 hover:text-white transition-colors group">
+              <div class="w-12 h-12 flex items-center justify-center flex-shrink-0"
+                   style="border:1px solid rgba(201,168,76,0.4); transition:background 0.3s;"
+                   onmouseover="this.style.background='rgba(201,168,76,0.2)'"
+                   onmouseout="this.style.background='transparent'">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="1.5">
+                  <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8 19.79 19.79 0 01.1 2.22 2 2 0 012.1.05h3a2 2 0 012 1.72 12.9 12.9 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.9 12.9 0 002.81.7A2 2 0 0122 16.92z"/>
+                </svg>
+              </div>
+              <div>
+                <p class="text-xs text-white/40 uppercase tracking-widest mb-0.5">Teléfono</p>
+                <p class="font-semibold">735 227 7922</p>
+              </div>
+            </a>
+
+            <a href="https://wa.me/5217352277922" target="_blank" rel="noopener"
+               class="flex items-center gap-4 text-white/80 hover:text-white transition-colors">
+              <div class="w-12 h-12 flex items-center justify-center flex-shrink-0"
+                   style="border:1px solid rgba(201,168,76,0.4);"
+                   onmouseover="this.style.background='rgba(201,168,76,0.2)'"
+                   onmouseout="this.style.background='transparent'">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="#25D366">
+                  <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+                </svg>
+              </div>
+              <div>
+                <p class="text-xs text-white/40 uppercase tracking-widest mb-0.5">WhatsApp</p>
+                <p class="font-semibold">+52 735 227 7922</p>
+              </div>
+            </a>
+
+            <div class="flex items-start gap-4 text-white/80">
+              <div class="w-12 h-12 flex items-center justify-center flex-shrink-0"
+                   style="border:1px solid rgba(201,168,76,0.4);">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="1.5">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/>
+                  <circle cx="12" cy="10" r="3"/>
+                </svg>
+              </div>
+              <div>
+                <p class="text-xs text-white/40 uppercase tracking-widest mb-0.5">Dirección</p>
+                <p class="font-semibold text-sm">Col. Amp. Narciso Mendoza<br/>62756 Cuautla, Mor.</p>
+                <p class="text-white/40 text-xs mt-1">Lun–Sáb · 9:00 a.m. – 6:00 p.m.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Form -->
+        <div class="fade-in" style="transition-delay:0.2s;">
+          <div class="bg-white p-8 md:p-10">
+            <h3 class="font-serif text-oxford text-2xl font-semibold mb-2">Solicita Información</h3>
+            <p class="text-stone text-sm mb-8">Te respondemos en menos de 2 horas</p>
+
+            <!-- ============================================================
+                 👉 FORMULARIO DE CONTACTO
+                 Conecta el action de este formulario a tu servicio de correo
+                 (Formspree, Netlify Forms, EmailJS, etc.) para recibir los leads.
+                 ============================================================ -->
+            <form id="contactForm" onsubmit="handleSubmit(event)" class="space-y-5">
+              <div>
+                <label class="text-oxford text-xs font-semibold uppercase tracking-widest block mb-2">
+                  Nombre Completo *
+                </label>
+                <input type="text" name="nombre" required placeholder="Tu nombre"
+                       class="form-input" />
+              </div>
+              <div>
+                <label class="text-oxford text-xs font-semibold uppercase tracking-widest block mb-2">
+                  Teléfono / WhatsApp *
+                </label>
+                <input type="tel" name="telefono" required placeholder="735 000 0000"
+                       class="form-input" />
+              </div>
+              <div>
+                <label class="text-oxford text-xs font-semibold uppercase tracking-widest block mb-2">
+                  Correo Electrónico
+                </label>
+                <input type="email" name="correo" placeholder="tucorreo@email.com"
+                       class="form-input" />
+              </div>
+              <div>
+                <label class="text-oxford text-xs font-semibold uppercase tracking-widest block mb-2">
+                  ¿Qué te interesa?
+                </label>
+                <select name="interes" class="form-input" style="cursor:pointer;">
+                  <option value="">Selecciona una opción</option>
+                  <option>Comprar una propiedad</option>
+                  <option>Rentar una propiedad</option>
+                  <option>Vender mi propiedad</option>
+                  <option>Asesoría legal / crediticia</option>
+                </select>
+              </div>
+              <div>
+                <label class="text-oxford text-xs font-semibold uppercase tracking-widest block mb-2">
+                  Mensaje (opcional)
+                </label>
+                <textarea name="mensaje" rows="3" placeholder="¿Tienes alguna pregunta específica?"
+                          class="form-input resize-none"></textarea>
+              </div>
+              <button type="submit"
+                      class="btn-gold w-full text-center"
+                      style="border:none; cursor:pointer; font-family:'Montserrat',sans-serif;">
+                Enviar Solicitud
+              </button>
+              <p class="text-stone text-xs text-center">
+                Al enviar aceptas que nos comuniquemos contigo por WhatsApp o llamada.
+              </p>
+            </form>
+
+            <!-- Éxito -->
+            <div id="successMsg" class="hidden text-center py-8">
+              <div class="w-16 h-16 mx-auto mb-4 rounded-full flex items-center justify-center"
+                   style="background:rgba(201,168,76,0.15);">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="2">
+                  <polyline points="20,6 9,17 4,12"/>
+                </svg>
+              </div>
+              <h4 class="font-serif text-oxford text-xl font-semibold mb-2">¡Mensaje enviado!</h4>
+              <p class="text-stone text-sm">Te contactaremos a la brevedad posible.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       FOOTER
+       ============================================================ -->
+  <footer class="py-16 px-6">
+    <div class="max-w-7xl mx-auto">
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
+
+        <!-- Brand -->
+        <div>
+          <a href="#inicio" class="logo-mark text-white text-2xl flex items-center gap-2 mb-4">
+            <svg width="24" height="24" viewBox="0 0 28 28" fill="none">
+              <rect x="1" y="1" width="26" height="26" stroke="#C9A84C" stroke-width="1.5"/>
+              <path d="M14 5L5 13H9V23H19V13H23L14 5Z" fill="#C9A84C" opacity="0.9"/>
+            </svg>
+            Mundo<span class="logo-accent">Inmobiliario</span><span style="font-weight:300;">mor</span>
+          </a>
+          <p class="text-white/40 text-sm leading-relaxed max-w-xs">
+            La agencia inmobiliaria más confiable de Cuautla, Morelos. Tu hogar ideal, nuestro compromiso.
+          </p>
+          <!-- Redes sociales -->
+          <div class="flex gap-3 mt-6">
+            <!-- ============================================================
+                 👉 REDES SOCIALES
+                 Reemplaza el href="#" con tus URLs reales de Facebook, Instagram, etc.
+                 ============================================================ -->
+            <a href="#" target="_blank" rel="noopener"
+               class="w-9 h-9 flex items-center justify-center border border-white/20 text-white/50 hover:border-gold hover:text-gold transition-all"
+               style="--gold-color:var(--gold);"
+               onmouseover="this.style.borderColor='var(--gold)'; this.style.color='var(--gold)'"
+               onmouseout="this.style.borderColor='rgba(255,255,255,0.2)'; this.style.color='rgba(255,255,255,0.5)'">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/>
+              </svg>
+            </a>
+            <a href="#" target="_blank" rel="noopener"
+               class="w-9 h-9 flex items-center justify-center border border-white/20 text-white/50 transition-all"
+               onmouseover="this.style.borderColor='var(--gold)'; this.style.color='var(--gold)'"
+               onmouseout="this.style.borderColor='rgba(255,255,255,0.2)'; this.style.color='rgba(255,255,255,0.5)'">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+              </svg>
+            </a>
+            <a href="https://wa.me/5217352277922" target="_blank" rel="noopener"
+               class="w-9 h-9 flex items-center justify-center border border-white/20 text-white/50 transition-all"
+               onmouseover="this.style.borderColor='#25D366'; this.style.color='#25D366'"
+               onmouseout="this.style.borderColor='rgba(255,255,255,0.2)'; this.style.color='rgba(255,255,255,0.5)'">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Links rápidos -->
+        <div>
+          <h4 class="text-white font-semibold text-sm uppercase tracking-widest mb-5">Navegación</h4>
+          <ul class="space-y-3">
+            <li><a href="#propiedades" class="text-white/50 hover:text-gold text-sm transition-colors" style="--gold:var(--gold);"
+                   onmouseover="this.style.color='var(--gold)'" onmouseout="this.style.color='rgba(255,255,255,0.5)'">Propiedades</a></li>
+            <li><a href="#servicios" class="text-white/50 text-sm transition-colors"
+                   onmouseover="this.style.color='var(--gold)'" onmouseout="this.style.color='rgba(255,255,255,0.5)'">Servicios</a></li>
+            <li><a href="#nosotros" class="text-white/50 text-sm transition-colors"
+                   onmouseover="this.style.color='var(--gold)'" onmouseout="this.style.color='rgba(255,255,255,0.5)'">Nosotros</a></li>
+            <li><a href="#testimonios" class="text-white/50 text-sm transition-colors"
+                   onmouseover="this.style.color='var(--gold)'" onmouseout="this.style.color='rgba(255,255,255,0.5)'">Testimonios</a></li>
+            <li><a href="#contacto" class="text-white/50 text-sm transition-colors"
+                   onmouseover="this.style.color='var(--gold)'" onmouseout="this.style.color='rgba(255,255,255,0.5)'">Contacto</a></li>
+          </ul>
+        </div>
+
+        <!-- Dirección -->
+        <div>
+          <h4 class="text-white font-semibold text-sm uppercase tracking-widest mb-5">Encuéntranos</h4>
+          <div class="space-y-4 text-white/50 text-sm">
+            <p class="leading-relaxed">
+              Col. Amp. Narciso Mendoza<br/>
+              62756 Cuautla, Morelos
+            </p>
+            <p>
+              <a href="tel:+527352277922" class="hover:text-white transition-colors">735 227 7922</a>
+            </p>
+            <p>
+              <a href="https://wa.me/5217352277922" target="_blank" rel="noopener"
+                 class="hover:text-white transition-colors">WhatsApp: +52 735 227 7922</a>
+            </p>
+            <p>Lun – Sáb: 9:00 a.m. – 6:00 p.m.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="gold-divider mb-8"></div>
+
+      <div class="flex flex-col md:flex-row items-center justify-between gap-4 text-white/30 text-xs">
+        <p>© 2025 Mundoinmobiliariomor · Todos los derechos reservados</p>
+        <p>Cuautla, Morelos · Bienes Raíces</p>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- ============================================================
+       BOTÓN FLOTANTE DE WHATSAPP
+       ============================================================ -->
+  <a href="https://wa.me/5217352277922?text=Hola,%20me%20interesa%20conocer%20más%20sobre%20sus%20propiedades."
+     target="_blank" rel="noopener"
+     class="whatsapp-float"
+     title="Chatear por WhatsApp">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="white">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+    </svg>
+  </a>
+
+
+  <!-- ============================================================
+       JAVASCRIPT
+       ============================================================ -->
+  <script>
+    // ----- Navbar scroll effect -----
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 60) {
+        navbar.classList.add('navbar-scrolled');
+        navbar.style.background = '';
+        navbar.querySelectorAll('.nav-link').forEach(l => l.style.color = '#2C3E50');
+        navbar.querySelector('.logo-mark').style.color = '#2C3E50';
+      } else {
+        navbar.classList.remove('navbar-scrolled');
+        navbar.style.background = 'transparent';
+        navbar.querySelectorAll('.nav-link').forEach(l => l.style.color = 'white');
+        navbar.querySelector('.logo-mark').style.color = 'white';
+      }
+    });
+
+    // ----- Mobile menu toggle -----
+    function toggleMenu() {
+      const menu = document.getElementById('mobile-menu');
+      menu.classList.toggle('open');
+    }
+
+    // ----- Fade-in on scroll -----
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+    // ----- Form submission demo -----
+    function handleSubmit(e) {
+      e.preventDefault();
+      const form = document.getElementById('contactForm');
+      const msg  = document.getElementById('successMsg');
+      form.style.display = 'none';
+      msg.classList.remove('hidden');
+
+      // Para enviar el formulario a un backend real, reemplaza este bloque con
+      // fetch('/api/contact', { method:'POST', body: new FormData(form) })
+      // o usa Formspree / EmailJS.
+    }
+  </script>
+
+</body>
+</html>
